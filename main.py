@@ -43,6 +43,11 @@ def main() -> None:
         )
     if not text.strip():
         raise SystemExit("recipe is only whitespace")
+    # The judge's brief requires all five parts; refuse to ship a
+    # recipe that lost one of them in an edit.
+    for marker in ("SAUCE:", "REST:", "VARIATIONS:", "TIPS:"):
+        if marker not in text:
+            raise SystemExit(f"recipe is missing its {marker} section")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
